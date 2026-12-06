@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Send a test message to Telegram'
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -20,6 +25,7 @@ jobs:
           HEARTBEAT: ${{ vars.HEARTBEAT }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+          WATCH_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
       - name: save state
         run: |
           if [ -n "$(git status --porcelain state.json)" ]; then

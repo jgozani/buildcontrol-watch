@@ -131,6 +131,13 @@ def main():
     except (OSError, ValueError):
         state = fresh_state()
     now = time.time()
+    if os.environ.get("WATCH_TEST") == "true":
+        # manual run from the Actions tab: proves both secrets work
+        at = hb.get("at") if isinstance(hb, dict) else None
+        last = f"דיווח אחרון מה-NAS: {hhmm(at, now)}" if isinstance(at, (int, float)) and at > 0 else "עוד לא התקבל דיווח מה-NAS"
+        tg("sendMessage", token, chat_id=chat, text=f"{RLM}✅ <b>השומר מחובר</b>\n{RLM}{last}.", parse_mode="HTML")
+        print("test sent")
+        return 0
     presses = []
     at = hb.get("at") if isinstance(hb, dict) else None
     if token and chat and isinstance(at, (int, float)) and now - at >= PEEK_AFTER:
