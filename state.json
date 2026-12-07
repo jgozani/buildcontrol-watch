@@ -1,10 +1,10 @@
 {
- "down": false,
- "since": 0,
+ "down": true,
+ "since": 1796613030,
  "remind_at": 0,
  "quiet_back": false,
  "day": "2026-12-07",
- "sent": 0,
+ "sent": 1,
  "handled": [],
  "kept": "2026-12-06"
 }
